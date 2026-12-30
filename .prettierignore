@@ -1,0 +1,7 @@
+dist
+.astro
+package-lock.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+**/.cache
+node_modules
