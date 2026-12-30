@@ -1,11 +1,53 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
-import myImage from "../assets/Mark_headshot.jpg";
+import heroImage from "../assets/Mark_at_desk.jpg";
+import guitarImage from "../assets/1122 Five Stars Guitar Spring 2026 Performance -Day 1.jpg";
 const pageTitle = "About Me";
 ---
 
 <BaseLayout pageTitle={pageTitle}>
-  <Image src={myImage} alt="Profile" width={200} class="rounded-lg" />
-  <p>Some fun facts about me...</p>
+  <div class="space-y-8">
+    <div class="flex gap-4">
+      <div class="w-2/3 space-y-4">
+        <p>
+          I'm Mark, a software engineer and developer living in Portland,
+          Oregon.
+        </p>
+        <p>
+          As an electrical engineer, I worked in semiconductor design and
+          manufacturing for the first part of my career. When I decided to
+          switch to software, I attended a code school for an immersive
+          experience learning web development.
+        </p>
+        <p>
+          I'm passionate about converting the world to clean and renewable
+          energy. I spent the last 8 years working in energy efficiency and
+          decarbonization.
+        </p>
+      </div>
+      <Image
+        src={heroImage}
+        alt="Mark at desk"
+        class="w-1/3 rounded-lg self-start"
+      />
+    </div>
+    <div class="flex gap-4">
+      <Image
+        src={guitarImage}
+        alt="Mark with guitar"
+        class="w-1/3 rounded-lg self-start"
+      />
+      <div class="w-2/3 space-y-4">
+        <p>
+          Other than developing software, I enjoy running, cycling,
+          weightlifting, and cooking.
+        </p>
+        <p>
+          I also play electric guitar and bass. My favorite genres are classic
+          rock, 2000s alternative rock, jazz, and R&B.
+        </p>
+      </div>
+    </div>
+  </div>
 </BaseLayout>

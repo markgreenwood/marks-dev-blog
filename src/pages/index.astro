@@ -1,8 +1,28 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-const pageTitle = "Home Page";
+import { Image } from "astro:assets";
+import heroImage from "../assets/Mark_headshot.jpg";
+const pageTitle = null;
 ---
 
 <BaseLayout pageTitle={pageTitle}>
-  <p>This is the home page.</p>
+  <div class="space-y-8">
+    <div class="flex gap-4">
+      <div class="w-2/3 space-y-4">
+        <p>
+          I'm Mark, a software engineer and developer living in Portland,
+          Oregon.
+        </p>
+        <p>
+          I help clients deliver high-quality software products fast, and insure
+          they're ready to scale and maintain in the future.
+        </p>
+      </div>
+      <Image
+        src={heroImage}
+        alt="Mark at desk"
+        class="w-1/3 rounded-lg self-start"
+      />
+    </div>
+  </div>
 </BaseLayout>
