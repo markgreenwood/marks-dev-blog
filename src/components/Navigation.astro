@@ -1,4 +1,14 @@
-<div id="main-menu" class="nav-links">
-  <a href="/">Home</a>
-  <a href="/about">About</a>
-</div>
+---
+import NavLink from "./NavLink.astro";
+const links = [
+  { to: "/about", name: "About" },
+  { to: "/blog", name: "Blog" },
+  { to: "/projects", name: "Projects" },
+];
+---
+
+<nav id="main-menu" class="flex-row space-x-4 justify-end align-middle">
+  {links.map((link: any) => (
+    <NavLink to={link.to}>{link.name}</NavLink>
+  ))}
+</nav>

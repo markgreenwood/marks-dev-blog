@@ -15,8 +15,10 @@ const { pageTitle } = Astro.props;
     <title>{pageTitle}</title>
   </head>
   <body>
-    <Header />
-    <h1>{pageTitle}</h1>
-    <slot />
+    <div class="container mx-auto my-4">
+      <Header />
+      <h1 class="text-xl font-bold">{pageTitle}</h1>
+      <slot />
+    </div>
   </body>
 </html>

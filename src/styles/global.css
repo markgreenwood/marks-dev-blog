@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
-@layer base {
+/* @layer base {
   :root {
-    --font-serif: "Times New Roman", Georgia, serif;
+    --font-serif: "Cormorant Garamond", Georgia, serif;
     --font-sans: "Roboto", -apple-system, system-ui, sans-serif;
     --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
   }
@@ -52,4 +52,4 @@
     display: inline-block;
     padding: 15px 20px;
   }
-}
+} */

@@ -1,8 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import myImage from "../assets/Mark_headshot.jpg";
 const pageTitle = "About Me";
 ---
 
 <BaseLayout pageTitle={pageTitle}>
+  <Image src={myImage} alt="Profile" width={200} class="rounded-lg" />
   <p>Some fun facts about me...</p>
 </BaseLayout>
