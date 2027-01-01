@@ -8,5 +8,5 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  site: "https://markgreenwood.github.io",
+  site: "https://markgreenwood.com",
 });
