@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import MarkImage from "../assets/Mark_in_meeting.jpg";
+---
+
+<BaseLayout pageTitle="Contact Me">
+  <h1 class="text-xl">Want to work together?</h1>
+  <p>
+    Contact me via my social links below, or take a look at my contracting
+    services (info coming soon)
+    <!-- <a href="https://gsdoregonlabs.dev" target="_blank" rel="noopener">
+      GSD Oregon Labs, LLC
+    </a> -->
+  </p>
+  <Image src={MarkImage} alt="Contact" class="w-1/2" />
+</BaseLayout>
