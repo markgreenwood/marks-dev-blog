@@ -1,0 +1,58 @@
+---
+const { frontmatter } = Astro.props;
+import { Image } from "astro:assets";
+import BaseLayout from "./BaseLayout.astro";
+---
+
+<BaseLayout pageTitle={frontmatter.title}>
+  <p>
+    <em>{frontmatter.description}</em>
+  </p>
+  <div class="text-sm mb-2">
+    <div>Published on {frontmatter.pubDate.toLocaleDateString()}</div>
+    <div>by {frontmatter.author}</div>
+  </div>
+  <Image
+    src={frontmatter.image}
+    width="300"
+    alt={frontmatter.imageAlt}
+    class="rounded-lg"
+  />
+  <div class="tags">
+    {frontmatter.tags.map((tag: string) => (
+      <p class="tag">
+        <a href={`/tags/${tag}`}>{tag}</a>
+      </p>
+    ))}
+  </div>
+  <slot />
+  <style>
+    a {
+      color: #00539f;
+    }
+
+    h1 {
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+
+    h2 {
+      font-size: 1.2em;
+      font-weight: bold;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      margin: 0.25em;
+      border: dotted 1px #a1a1a1;
+      border-radius: 0.5em;
+      padding: 0.25em 0.5em;
+      font-size: 0.75em;
+      background-color: #f8fcfd;
+    }
+  </style>
+</BaseLayout>

@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from "astro:content";
+import MarkdownPostLayout from "../../layouts/MarkdownPostLayout.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<MarkdownPostLayout frontmatter={post.data}>
+  <article class="markdown-post">
+    <Content />
+  </article>
+  <style>
+    .markdown-post :global(h2) {
+      font-weight: bold;
+      font-size: 1.2em;
+    }
+    .markdown-post :global(p) {
+      font-size: 1em;
+      margin-bottom: 1em;
+    }
+    .markdown-post :global(li) {
+      margin-bottom: 0.5em;
+      list-style: circle;
+    }
+    .markdown-post :global(ul) {
+      margin-bottom: 1em;
+      padding-left: 1em;
+    }
+  </style>
+</MarkdownPostLayout>
